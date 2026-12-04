@@ -1,0 +1,8 @@
+.venv/
+dsaenv/
+venv/
+__pycache__/
+dbt_packages/
+target/
+logs/
+.env
