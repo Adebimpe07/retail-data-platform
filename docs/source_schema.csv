@@ -1,0 +1,60 @@
+table_name,column_name,data_type,is_nullable
+addresses,address_id,bigint,NO
+addresses,customer_id,bigint,NO
+addresses,address_type,text,NO
+addresses,address_line,text,NO
+addresses,city,text,NO
+addresses,state,text,NO
+addresses,country,text,NO
+addresses,postal_code,text,YES
+addresses,is_default,boolean,NO
+addresses,created_at,timestamp with time zone,NO
+addresses,updated_at,timestamp with time zone,NO
+categories,category_id,integer,NO
+categories,category_name,text,NO
+categories,description,text,YES
+categories,created_at,timestamp with time zone,NO
+categories,updated_at,timestamp with time zone,NO
+customers,customer_id,bigint,NO
+customers,first_name,text,NO
+customers,last_name,text,NO
+customers,email,text,YES
+customers,phone,text,YES
+customers,signup_date,date,NO
+customers,is_active,boolean,NO
+customers,created_at,timestamp with time zone,NO
+customers,updated_at,timestamp with time zone,NO
+order_items,order_item_id,bigint,NO
+order_items,order_id,bigint,NO
+order_items,product_id,bigint,NO
+order_items,quantity,integer,NO
+order_items,unit_price,numeric,NO
+order_items,discount_pct,numeric,NO
+order_items,created_at,timestamp with time zone,NO
+order_items,updated_at,timestamp with time zone,NO
+orders,order_id,bigint,NO
+orders,customer_id,bigint,NO
+orders,shipping_address_id,bigint,YES
+orders,order_date,timestamp with time zone,NO
+orders,status,text,NO
+orders,total_amount,numeric,NO
+orders,created_at,timestamp with time zone,NO
+orders,updated_at,timestamp with time zone,NO
+payments,payment_id,bigint,NO
+payments,order_id,bigint,NO
+payments,payment_method,text,NO
+payments,payment_status,text,NO
+payments,amount,numeric,NO
+payments,transaction_ref,text,YES
+payments,paid_at,timestamp with time zone,YES
+payments,created_at,timestamp with time zone,NO
+payments,updated_at,timestamp with time zone,NO
+products,product_id,bigint,NO
+products,category_id,integer,NO
+products,sku,text,NO
+products,product_name,text,NO
+products,unit_price,numeric,NO
+products,cost_price,numeric,YES
+products,is_active,boolean,NO
+products,created_at,timestamp with time zone,NO
+products,updated_at,timestamp with time zone,NO
