@@ -1,7 +1,24 @@
 from dotenv import load_dotenv
+from sqlalchemy.engine import URL
 import os
 
 load_dotenv(override=True)
+
+# table name -> its primary key
+TABLES = {
+    "categories": "category_id",
+    "products": "product_id",
+    "customers": "customer_id",
+    "addresses": "address_id",
+    "orders": "order_id",
+    "order_items": "order_item_id",
+    "payments": "payment_id",
+}
+
+# small tables: reload everything each run
+# every other table: incremental (only rows changed since the last run)
+FULL_LOAD_TABLES = ["categories", "products"]
+
 
 def get_config():
     config = {
@@ -30,6 +47,18 @@ def get_config():
         raise ValueError("Missing in .env: " + ", ".join(missing))
 
     return config
+
+
+def build_url(config, prefix):
+    # prefix is "SOURCE" or "WAREHOUSE"
+    return URL.create(
+        drivername="postgresql+psycopg2",
+        username=config[f"{prefix}_DB_USER"],
+        password=config[f"{prefix}_DB_PASSWORD"],
+        host=config[f"{prefix}_DB_HOST"],
+        port=int(config[f"{prefix}_DB_PORT"]),
+        database=config[f"{prefix}_DB_NAME"],
+    )
 
 
 if __name__ == "__main__":

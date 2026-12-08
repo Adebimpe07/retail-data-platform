@@ -1,4 +1,5 @@
 SELECT
+    MD5(CAST(p.product_id AS TEXT)) AS product_key,   -- surrogate key
     p.product_id,
     p.category_id,
     c.category_name,

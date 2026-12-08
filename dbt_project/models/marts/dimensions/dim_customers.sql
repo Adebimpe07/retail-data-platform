@@ -1,4 +1,5 @@
 SELECT
+    MD5(CAST(customer_id AS TEXT)) AS customer_key,   -- surrogate key
     customer_id,
     first_name,
     last_name,

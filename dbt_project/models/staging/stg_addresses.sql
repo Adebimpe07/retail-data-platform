@@ -1,12 +1,12 @@
 SELECT
     address_id,
     customer_id,
-    address_type,
-    address_line,
-    city,
-    state,
-    country,
-    postal_code,
+    LOWER(TRIM(address_type)) AS address_type,
+    TRIM(address_line) AS address_line,
+    INITCAP(TRIM(city)) AS city,
+    TRIM(state) AS state,
+    TRIM(country) AS country,
+    TRIM(postal_code) AS postal_code,
     is_default,
     created_at,
     updated_at

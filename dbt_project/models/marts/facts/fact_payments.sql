@@ -1,6 +1,8 @@
 SELECT
     p.payment_id,
     p.order_id,
+    MD5(CAST(o.customer_id AS TEXT)) AS customer_key,
+    CAST(TO_CHAR(o.order_date, 'YYYYMMDD') AS INT) AS date_key,
     o.customer_id,
     o.order_date,
     p.payment_method,

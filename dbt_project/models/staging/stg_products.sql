@@ -1,8 +1,8 @@
 SELECT
     product_id,
     category_id,
-    sku,
-    product_name,
+    TRIM(sku) AS sku,
+    TRIM(product_name) AS product_name,
     CAST(unit_price AS NUMERIC(14,2)) AS unit_price,
     CAST(cost_price AS NUMERIC(14,2)) AS cost_price,
     is_active,

@@ -1,28 +1,12 @@
 version: 2
 
 models:
-  - name: dim_addresses
-    columns:
-      - name: address_id
-        data_tests:
-          - unique
-          - not_null
-      - name: customer_id
-        data_tests:
-          - relationships:
-              arguments:
-                to: ref('dim_customers')
-                field: customer_id
-
-  - name: dim_categories
-    columns:
-      - name: category_id
-        data_tests:
-          - unique
-          - not_null
-
   - name: dim_customers
     columns:
+      - name: customer_key
+        data_tests:
+          - unique
+          - not_null
       - name: customer_id
         data_tests:
           - unique
@@ -30,6 +14,10 @@ models:
 
   - name: dim_products
     columns:
+      - name: product_key
+        data_tests:
+          - unique
+          - not_null
       - name: product_id
         data_tests:
           - unique
@@ -41,9 +29,24 @@ models:
                 to: ref('dim_categories')
                 field: category_id
 
-  - name: fact_orders
+  - name: dim_categories
     columns:
-      - name: order_id
+      - name: category_key
+        data_tests:
+          - unique
+          - not_null
+      - name: category_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_addresses
+    columns:
+      - name: address_key
+        data_tests:
+          - unique
+          - not_null
+      - name: address_id
         data_tests:
           - unique
           - not_null
@@ -53,12 +56,48 @@ models:
               arguments:
                 to: ref('dim_customers')
                 field: customer_id
+      - name: address_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['shipping', 'billing']
+
+  - name: dim_date
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fact_orders
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
       - name: shipping_address_id
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_addresses')
                 field: address_id
+      - name: status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['pending', 'processing', 'shipped', 'completed', 'cancelled', 'refunded']
 
   - name: fact_order_items
     columns:
@@ -73,12 +112,27 @@ models:
               arguments:
                 to: ref('fact_orders')
                 field: order_id
-      - name: product_id
+      - name: product_key
         data_tests:
           - relationships:
               arguments:
                 to: ref('dim_products')
-                field: product_id
+                field: product_key
+      - name: customer_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+      - name: date_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: quantity
+        data_tests:
+          - not_null
 
   - name: fact_payments
     columns:
@@ -92,3 +146,13 @@ models:
               arguments:
                 to: ref('fact_orders')
                 field: order_id
+      - name: payment_method
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['card', 'bank_transfer', 'ussd', 'wallet', 'pay_on_delivery']
+      - name: payment_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['successful', 'failed', 'pending', 'refunded']
