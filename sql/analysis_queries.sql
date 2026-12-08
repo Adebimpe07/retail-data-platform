@@ -37,6 +37,7 @@ SELECT
 FROM revenue_comparison
 ORDER BY sales_month;
 
+-- Q1: Revenue grew from 2.3M in February to a peak of 7.5M in October. November and December are partial months in the data, so their drop is not a real decline.
 
 -- 2. Top 5 products by revenue within each category
 
@@ -77,6 +78,8 @@ SELECT
 FROM ranked_products
 WHERE product_rank <= 5
 ORDER BY category_name, product_rank;
+-- Q2: Smart Watch (Electronics, 3.5M) is the top product overall; every category's top 5 is listed.
+
 
 -- 3. Customer lifetime value and customer tiers
 
@@ -117,6 +120,7 @@ SELECT
 FROM customer_ranking
 ORDER BY lifetime_value DESC;
 
+-- Q3: Gold customers (top third) have an average lifetime value of 274K, about 5 times Bronze customers (54K).
 
 
 -- 4. Payment success rate by payment method
@@ -142,6 +146,7 @@ SELECT
 FROM public_analytics.fact_payments
 GROUP BY payment_method
 ORDER BY payment_success_rate DESC;
+-- Q4: Success rates are close across methods (75-80%); pay on delivery and bank transfer are highest, card is lowest at 75%.
 
 
 
@@ -185,3 +190,5 @@ SELECT
 FROM monthly_customer_activity
 GROUP BY sales_month
 ORDER BY sales_month;
+
+-- Q5: From June, returning customers outnumber new ones; in October 73 of 92 active customers were returning.
