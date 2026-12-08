@@ -131,7 +131,7 @@ Full ERD with columns: [docs/warehouse_erd.md](docs/warehouse_erd.md)
 
 Lineage graph (from `dbt docs generate`, then `dbt docs serve`):
 
-![dbt lineage graph](docs/lineage.png)
+![dbt lineage graph](docs/Lineage.png)
 
 ## SQL analysis
 
